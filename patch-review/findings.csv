@@ -1,0 +1,6 @@
+scan,asset,check,port,cvss
+before,web-01,LAB-001,443,9.1
+before,web-01,LAB-002,80,5.3
+before,db-02,LAB-003,5432,8.2
+after,web-01,LAB-002,80,5.3
+after,web-01,LAB-004,443,7.1
