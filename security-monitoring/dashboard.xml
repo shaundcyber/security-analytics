@@ -1,0 +1,23 @@
+<dashboard version="1.1">
+  <label>Authentication review</label>
+  <row>
+    <panel>
+      <title>Sign-ins by host</title>
+      <chart>
+        <search><query>| inputlookup lab_auth.csv
+| stats count(eval(event_id="4625")) AS failures count(eval(event_id="4624")) AS successes BY host
+| sort - failures</query></search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Failed sign-ins by source</title>
+      <table>
+        <search><query>| inputlookup lab_auth.csv
+| where event_id="4625"
+| stats count AS failures BY host user source
+| sort - failures</query></search>
+      </table>
+    </panel>
+  </row>
+</dashboard>

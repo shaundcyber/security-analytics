@@ -1,0 +1,3 @@
+| inputlookup lab_auth.csv
+| stats count(eval(event_id="4625")) AS failures count(eval(event_id="4624")) AS successes BY host
+| sort - failures
